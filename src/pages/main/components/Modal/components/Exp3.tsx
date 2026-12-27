@@ -23,43 +23,9 @@ const Exp3 = () => {
         </a>
       </p>
       <ul>
-        <li>
-          Diseñé y desarrollé una aplicación web completa desde cero para la
-          visualización interactiva de <strong>catastros</strong> en la
-          Universidad Nacional del Altiplano, optimizando la accesibilidad y
-          gestión de datos geoespaciales (GIS).
-        </li>
-        <li>
-          Implementé una base de datos robusta utilizando{" "}
-          <strong>PostgreSQL</strong> con extensiones GIS (PostGIS) para
-          almacenar, consultar y procesar datos geoespaciales de forma
-          eficiente.
-        </li>
-        <li>
-          Construí un backend escalable utilizando <strong>Express.js</strong>{" "}
-          para gestionar la API RESTful, permitiendo una comunicación rápida y
-          segura entre el cliente y el servidor.
-        </li>
-        <li>
-          Desarrollé una interfaz de usuario moderna e intuitiva con{" "}
-          <strong>React</strong>, asegurando una experiencia de usuario fluida
-          y optimizada para distintos dispositivos.
-        </li>
-        <li>
-          Implementé funcionalidades avanzadas como la visualización dinámica
-          de mapas, búsqueda de catastros por ubicación y la interacción en
-          tiempo real con datos geoespaciales.
-        </li>
-        <li>
-          Aseguré la seguridad y el rendimiento de la aplicación mediante el
-          uso de técnicas de optimización y pruebas exhaustivas en todas las
-          capas del sistema.
-        </li>
-        <li>
-          Documenté el proyecto detalladamente para facilitar su mantenimiento
-          y futuras actualizaciones, asegurando su usabilidad a largo plazo
-          por parte de la universidad.
-        </li>
+        <li>Coordiné al equipo que recopiló las coordenadas de las facultades de la Universidad Nacional del Altiplano.</li>
+        <li>Organicé los datos geográficos en <strong>PostgreSQL con PostGIS</strong> y desarrollé una API REST con Node.js y Express para consultarlos.</li>
+        <li>Construí el mapa interactivo con React para buscar predios por ubicación y consultar su información catastral.</li>
       </ul>
       <TechStack
         items={[

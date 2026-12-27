@@ -7,8 +7,6 @@ import './PortfolioExplorer.css';
 
 const icons = { exp: BriefcaseBusiness, proy: Layers3, tech: Code2, skill: Network, model: Sparkles };
 const accent = (color: string) => ({ '--node-color': color }) as CSSProperties;
-const dateLabel = (date: string) => new Intl.DateTimeFormat('es', { month: 'short', year: 'numeric' }).format(new Date(Number(date.slice(6)), Number(date.slice(3, 5)) - 1, Number(date.slice(0, 2))));
-const rangeLabel = (start?: string, finish?: string) => start && finish ? `${dateLabel(start)} — ${dateLabel(finish)}` : '';
 const byId = (ids: string[]) => ids.map(id => nodeById.get(id)!).filter(Boolean);
 const experience = byId(experienceOrder);
 const projects = byId(projectOrder);
@@ -50,7 +48,7 @@ export default function PortfolioExplorer() {
         </nav>
         <div className="tmux-right">
           <a className="top-link top-link-cv" href="/CV_DEV_A.pdf" target="_blank" rel="noreferrer" aria-label="Abrir CV en PDF"><Download size={14} aria-hidden="true" /><span>CV</span></a>
-          <a className="top-link" href="https://github.com/MrGansoStr/" target="_blank" rel="noreferrer" aria-label="GitHub"><GithubOutlined aria-hidden="true" /></a>
+          <a className="top-link" href="https://github.com/mr-duck-chan/" target="_blank" rel="noreferrer" aria-label="GitHub"><GithubOutlined aria-hidden="true" /></a>
           <a className="top-link top-link-linkedin" href="https://www.linkedin.com/in/carlos-huanca-newstr/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedinOutlined aria-hidden="true" /><span>LinkedIn</span><ArrowUpRight className="top-link-arrow" size={12} aria-hidden="true" /></a>
         </div>
       </header>
@@ -66,10 +64,10 @@ export default function PortfolioExplorer() {
                 <span className="profile-frame"><img src="/me.jpeg" alt="Carlos Huanca" /></span>
                 <div className="profile-identity">
                   <h1>Carlos Huanca</h1>
-                  <p className="profile-role">full-stack · machine learning</p>
+                  <p className="profile-role">full stack · visión artificial</p>
                 </div>
               </div>
-              <p className="profile-bio">Bachiller en Ingeniería Estadística e Informática. Desarrollo full-stack (React, Node.js, Python) y aplicaciones de Machine Learning con PyTorch.</p>
+              <p className="profile-bio">Ingeniero de Estadística e Informática. Llevo más de dos años creando aplicaciones web y sistemas de visión artificial.</p>
               <button className="profile-action" onClick={() => openMore('me1')}><span>Ver perfil completo</span><ArrowUpRight size={15} aria-hidden="true" /></button>
               <div className="profile-spacer" aria-hidden="true" />
               <div className="profile-areas">
@@ -94,10 +92,10 @@ export default function PortfolioExplorer() {
               {experience.map(node => {
                 const meta = experienceMeta[node.id];
                 return (
-                  <button key={node.id} className={`work-row ${selectedId === node.id ? 'selected' : ''}`} style={accent(nodeColor(node.category))} onClick={() => choose(node.id)} aria-pressed={selectedId === node.id} aria-label={`Ver detalle de ${node.name}`}>
+                  <button key={node.id} className={`work-row ${selectedId === node.id ? 'selected' : ''}`} style={accent(nodeColor(node.category))} onClick={() => choose(node.id)} aria-pressed={selectedId === node.id} aria-label={`Ver detalle de ${node.name} en ${meta.org}`}>
                     <span className="work-copy">
                       <span className="work-title"><i className="row-dot" aria-hidden="true" /><strong>{node.name}</strong></span>
-                      <span className="work-meta"><span>{meta.org}</span><time>{rangeLabel(node.start, node.finish)}</time></span>
+                      <span className="work-meta"><span>{meta.org}</span><time>{node.period}</time></span>
                       <span className="work-summary">{meta.summary}</span>
                     </span>
                     <ChevronRight className="row-chevron" size={15} aria-hidden="true" />
@@ -167,7 +165,7 @@ export default function PortfolioExplorer() {
             <div className="detail-heading">
               <span className="detail-category" style={accent(nodeColor(selected.category))}><i aria-hidden="true" />{categories.find(item => item.id === selected.category)?.label ?? 'Sobre mí'}</span>
               <h2>{selected.name}</h2>
-              {selected.start && selected.finish && <p className="detail-date">{dateLabel(selected.start)} — {dateLabel(selected.finish)}</p>}
+              {selected.period && <p className="detail-date">{experienceMeta[selected.id].org} · {selected.period}</p>}
             </div>
           </div>
           <p className="detail-description">{selected.description}</p>

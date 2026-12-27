@@ -13,34 +13,13 @@ const Exp6 = () => {
     <div>
       <p className="modal-meta">
         <strong>Dirección de Admisión - UNAP</strong>
-        <span>Enero 2025 - Julio 2025</span>
+        <span>Enero a marzo y julio a agosto de 2025</span>
       </p>
       <ul>
-        <li>
-          Mantenimiento de <strong>sistemas biométricos</strong> faciales
-          (VGGFace2) y de sistemas de Inteligencia Artificial con inferencia
-          de modelos optimizados con <strong>TensorRT</strong> en tiempo real
-          sobre un servidor con <strong>WEBRTC</strong>.
-        </li>
-        <li>
-          Generación de reportes de <strong>similitud facial</strong> general
-          con <strong>PyTorch, Pandas y Seaborn</strong>.
-        </li>
-        <li>
-          Ejecución de <strong>ETL facial y ETL dactilar</strong> con{" "}
-          <strong>PyTorch</strong> y Griaule para alimentar los procesos de
-          identificación.
-        </li>
-        <li>
-          Implementé y desplegué un sistema de <strong>detección e
-          identificación facial en tiempo real</strong> utilizando PyTorch,
-          Python, React y <strong>WebSockets</strong>.
-        </li>
-        <li>
-          La solución fue probada y utilizada durante la fase de
-          inscripciones e ingreso al examen de admisión de la UNAP para
-          verificar la identidad de <strong>13 mil postulantes</strong>.
-        </li>
+        <li>Implementé con Python y PyTorch la <strong>verificación facial 1:1</strong> que complementó el control por huella en una campaña de admisión con aproximadamente 13 000 postulantes.</li>
+        <li>Optimicé los modelos con TensorRT y los desplegué en servidores GPU de Massed Compute. Usé WebRTC para transmitir video en tiempo real.</li>
+        <li>En pruebas separadas evalué la identificación 1:N con cámaras en los accesos y desarrollé una prueba de concepto con Meta Quest 3.</li>
+        <li>Procesé datos faciales y dactilares y generé reportes de similitud facial con Python y Pandas.</li>
       </ul>
       <TechStack
         items={[

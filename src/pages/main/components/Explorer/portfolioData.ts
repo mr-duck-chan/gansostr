@@ -13,9 +13,9 @@ export const categories = [
 export type Category = typeof categories[number]['id'] | 'me';
 export type PortfolioNode = {
   id: string; name: string; category: Category; description: string;
-  moreInfo: boolean; start?: string; finish?: string;
+  moreInfo: boolean; period?: string;
 };
-type Description = { summary: string; all_info: string; more_info?: boolean; DateStart?: string; DateFinish?: string };
+type Description = { summary: string; all_info: string; more_info?: boolean; period?: string };
 const info: Record<string, Description> = descriptions.NodesDescription;
 
 export const nodes: PortfolioNode[] = source.DataScience.nodes.map(node => {
@@ -26,7 +26,7 @@ export const nodes: PortfolioNode[] = source.DataScience.nodes.map(node => {
     id: node.id,
     name: node.id === 'ds3' ? info[node.id].summary : node.name,
     category, description: info[node.id]?.all_info ?? '', moreInfo: info[node.id]?.more_info ?? false,
-    start: info[node.id]?.DateStart, finish: info[node.id]?.DateFinish,
+    period: info[node.id]?.period,
   };
 });
 export const nodeById = new Map(nodes.map(node => [node.id, node]));
@@ -52,31 +52,39 @@ export function nodeColor(category: Category) {
   return categories.find(item => item.id === category)?.color ?? '#DCD7BA';
 }
 
-export const experienceOrder = ['exp5', 'exp6', 'exp1', 'exp3', 'exp2', 'exp4'];
+export const experienceOrder = ['exp8', 'exp5', 'exp7', 'exp6', 'exp1', 'exp2', 'exp3', 'exp4'];
 export const experienceMeta: Record<string, { org: string; summary: string }> = {
+  exp8: {
+    org: 'FotoPayer',
+    summary: 'Lancé un SaaS de edición de fotos con 37 usuarios registrados.',
+  },
   exp5: {
     org: 'Asociación Cultural Mendel',
-    summary: 'Módulos escolares y de RRHH con Next.js; dashboard financiero en tiempo real y escenas 3D.',
+    summary: 'Migré gran parte de cuatro sistemas de .NET a Next.js.',
+  },
+  exp7: {
+    org: 'Consorcio Ecomas S.A.C.',
+    summary: 'Automaticé alertas y respaldos nocturnos en AWS S3.',
   },
   exp6: {
-    org: 'Dirección de Admisión · UNAP',
-    summary: 'Detección e identificación facial con PyTorch, TensorRT y WebRTC, probada con 13 mil postulantes.',
+    org: 'Admisión · UNAP',
+    summary: 'Implementé verificación facial para unos 13 000 postulantes.',
   },
   exp1: {
     org: 'OTI · UNAP',
-    summary: 'Mantenimiento de apps web y reconocimiento facial en tiempo real con PyTorch.',
+    summary: 'Probé la identificación facial en el comedor universitario.',
+  },
+  exp2: {
+    org: 'FINESI · OTI UNAP',
+    summary: 'Eliminé dos semanas de edición manual de fotos para carnés.',
   },
   exp3: {
     org: 'Catastro Web · UNAP',
-    summary: 'Aplicación web GIS desde cero con React, Node.js/Express y PostgreSQL/PostGIS.',
-  },
-  exp2: {
-    org: 'OTI · UNAP',
-    summary: 'Lideré FINESI Photo Administrator: gestión de carnets con IA para 10 mil usuarios.',
+    summary: 'Coordiné la toma de datos y desarrollé el mapa catastral.',
   },
   exp4: {
     org: 'UNAP · Puno',
-    summary: 'Clases de repaso y resolución de ejercicios de Muestreo Estadístico.',
+    summary: 'Dirigí sesiones de repaso de muestreo estadístico.',
   },
 };
 
@@ -97,10 +105,11 @@ export const projectMeta: Record<string, { summary: string; stack: string[] }> =
 };
 
 export const stackGroups = [
-  { label: 'lenguajes', ids: ['tech1', 'tech8', 'tech9', 'tech2', 'tech3', 'tech11'] },
-  { label: 'frontend', ids: ['tech5', 'tech6', 'tech7'] },
-  { label: 'datos · ia', ids: ['tech4', 'tech10', 'tech12', 'model1'] },
-  { label: 'herramientas', ids: ['skill1'] },
+  { label: 'lenguajes', ids: ['tech13', 'tech8', 'tech1', 'tech9'] },
+  { label: 'web', ids: ['tech14', 'tech5', 'tech15', 'tech21'] },
+  { label: 'datos', ids: ['tech16', 'tech17'] },
+  { label: 'visión', ids: ['tech4', 'tech18', 'tech22', 'model1'] },
+  { label: 'infraestructura', ids: ['tech20', 'tech19', 'skill1'] },
 ];
 
-export const areaIds = ['ds1', 'ds2', 's1', 's2', 's3', 's4', 'd3', 'd1a', 'd1b', 'd2b'];
+export const areaIds = ['d1a', 'd1d', 'd2b', 's3', 'd3', 's4'];

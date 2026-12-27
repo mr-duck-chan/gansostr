@@ -7,11 +7,6 @@ import Img3 from "./exp1_assets/FacialRecognition.webp";
 const Exp1 = () => {
   return (
     <div>
-      <p className="modal-lead">
-        Mis funciones en estas prácticas fueron desde el mantenimiento de
-        aplicaciones web hasta la creación de sistemas de Inteligencia
-        Artificial.
-      </p>
       <p className="modal-meta">
         <strong>OTI - UNAP</strong>
         <span>Agosto 2024 - Diciembre 2024</span>
@@ -33,45 +28,9 @@ const Exp1 = () => {
         ]}
       />
       <ul>
-        <li>
-          Desarrollé un sistema avanzado de{" "}
-          <strong>detección e identificación facial</strong> utilizando{" "}
-          <strong>PyTorch</strong> y <strong>Python</strong>, diseñado para
-          optimizar procesos de autenticación en la Universidad Nacional del
-          Altiplano.
-        </li>
-        <li>
-          Implementé y entrené modelos de reconocimiento facial, logrando un
-          alto nivel de precisión incluso en entornos con iluminación variable
-          y fondos complejos.
-        </li>
-        <li>
-          Diseñé flujos de procesamiento para la integración del sistema con
-          el comedor universitario, permitiendo la identificación automatizada
-          de estudiantes al ingresar, mejorando la seguridad y la eficiencia
-          del servicio.
-        </li>
-        <li>
-          Realicé pruebas exhaustivas del sistema en escenarios reales,
-          identificando y solucionando problemas relacionados con la calidad
-          de las imágenes y el tiempo de respuesta.
-        </li>
-        <li>
-          Documenté todo el proceso técnico, incluyendo la preparación de
-          datos, entrenamiento de modelos, implementación y pruebas, para
-          garantizar que el sistema pueda ser replicado o actualizado en el
-          futuro.
-        </li>
-        <li>
-          Brindé soporte técnico al personal administrativo del comedor
-          universitario, asegurando la correcta operación del sistema durante
-          el período de prueba.
-        </li>
-        <li>
-          Colaboré con otros miembros del equipo de la OTI para identificar
-          oportunidades de mejora e implementar optimizaciones basadas en el
-          feedback recibido durante el período de prueba.
-        </li>
+        <li>Desarrollé un prototipo de <strong>identificación facial 1:N</strong> con Python y PyTorch. Comparaba cada rostro captado por la cámara con una base institucional de miles de fotografías.</li>
+        <li>En el comedor universitario probé el sistema con video en vivo y evalué sus límites cuando varias personas aparecían en un mismo cuadro.</li>
+        <li>Añadí indicadores de registros y avance al sistema de captura de datos biométricos de postulantes.</li>
       </ul>
       <TechStack
         items={[
