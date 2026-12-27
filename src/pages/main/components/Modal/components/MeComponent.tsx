@@ -8,7 +8,7 @@ const MeComponent = () => {
       <div style={stylesAllMoreInfo.container}>
         <h1 style={stylesAllMoreInfo.name}>Soy Carlos Huanca</h1>
         <img
-          src="/yodx1.jpg"
+          src="/me.jpeg"
           alt="Foto de Carlos Huanca"
           style={stylesAllMoreInfo.image}
         />

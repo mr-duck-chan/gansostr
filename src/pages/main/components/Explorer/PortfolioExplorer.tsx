@@ -63,7 +63,7 @@ export default function PortfolioExplorer() {
             </header>
             <div className="pane-body profile-body">
               <div className="profile-head">
-                <span className="profile-frame"><img src="/yodx1.jpg" alt="Carlos Huanca" /></span>
+                <span className="profile-frame"><img src="/me.jpeg" alt="Carlos Huanca" /></span>
                 <div className="profile-identity">
                   <h1>Carlos Huanca</h1>
                   <p className="profile-role">full-stack · machine learning</p>
@@ -162,7 +162,7 @@ export default function PortfolioExplorer() {
           </div>
           <div className="detail-head">
             <div className={`detail-visual ${selected.category === 'me' ? 'is-profile' : ''}`} style={accent(nodeColor(selected.category))}>
-              {SelectedIcon ? <SelectedIcon size={26} strokeWidth={1.4} aria-hidden="true" /> : <img src="/yodx1.jpg" alt="Carlos Huanca" />}
+              {SelectedIcon ? <SelectedIcon size={26} strokeWidth={1.4} aria-hidden="true" /> : <img src="/me.jpeg" alt="Carlos Huanca" />}
             </div>
             <div className="detail-heading">
               <span className="detail-category" style={accent(nodeColor(selected.category))}><i aria-hidden="true" />{categories.find(item => item.id === selected.category)?.label ?? 'Sobre mí'}</span>
