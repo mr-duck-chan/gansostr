@@ -4,15 +4,15 @@ import { CloseOutlined, CompressOutlined, ExpandAltOutlined } from "@ant-design/
 import { UseContextMainPage } from "../../Context/ContextMainPage";
 import "./ModalFix.css";
 import { ListComponents } from "./components/ListComponents";
-import AllTreeV2Json from "../../../../infoToShow/AllTreev2.json";
+import { localizedNodes } from "../Explorer/portfolioData";
 
 const ModalShow: React.FC = () => {
-  const { modalOpen, setModalOpen, idComponent } = UseContextMainPage();
+  const { modalOpen, setModalOpen, idComponent, t, language } = UseContextMainPage();
   const [fullScreen, setFullScreen] = useState(false);
-  const dict_nodes_description: { [key: string]: { summary: string } } = AllTreeV2Json.NodesDescription;
-  const title = dict_nodes_description[idComponent]?.summary ?? "Detalle";
+  const title = localizedNodes[language].get(idComponent)?.name ?? t("Detalle", "Details");
+  const screenLabel = fullScreen ? t("Salir de pantalla completa", "Exit full screen") : t("Pantalla completa", "Full screen");
   const content = ListComponents[idComponent] ?? (
-    <p>No hay información disponible para este elemento.</p>
+    <p>{t("No hay información disponible para este elemento.", "No information available for this item.")}</p>
   );
   const handleClose = () => setModalOpen(false);
 
@@ -34,9 +34,9 @@ const ModalShow: React.FC = () => {
           type="button"
           className="modal-icon-button"
           onClick={() => setFullScreen((prev) => !prev)}
-          aria-label={fullScreen ? "Salir de pantalla completa" : "Pantalla completa"}
+          aria-label={screenLabel}
           aria-pressed={fullScreen}
-          title={fullScreen ? "Salir de pantalla completa" : "Pantalla completa"}
+          title={screenLabel}
         >
           {fullScreen ? (
             <CompressOutlined aria-hidden="true" />
@@ -48,8 +48,8 @@ const ModalShow: React.FC = () => {
           type="button"
           className="modal-icon-button"
           onClick={handleClose}
-          aria-label="Cerrar"
-          title="Cerrar"
+          aria-label={t("Cerrar", "Close")}
+          title={t("Cerrar", "Close")}
         >
           <CloseOutlined aria-hidden="true" />
         </button>

@@ -1,6 +1,7 @@
+import { useLanguage } from "../language";
 import { createContext, useContext, useState, type ReactNode, type Dispatch, type SetStateAction } from "react";
 
-interface ContextType {
+interface ContextType extends ReturnType<typeof useLanguage> {
   modalOpen: boolean;
   setModalOpen: Dispatch<SetStateAction<boolean>>;
   idComponent: string;
@@ -10,12 +11,14 @@ interface ContextType {
 const ContextMainPage = createContext<ContextType | undefined>(undefined);
 
 export const ContextCompMainPage = ({ children }: { children: ReactNode }) => {
+  const locale = useLanguage();
   const [modalOpen, setModalOpen] = useState(false);
   const [idComponent, setIdComponent] = useState("");
 
   return (
     <ContextMainPage.Provider
       value={{
+        ...locale,
         modalOpen,
         setModalOpen,
         idComponent,

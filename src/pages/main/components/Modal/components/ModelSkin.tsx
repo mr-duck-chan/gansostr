@@ -1,3 +1,4 @@
+import { UseContextMainPage } from "../../../Context/ContextMainPage";
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import * as ort from 'onnxruntime-web';
 import { Button, Typography } from 'antd';
@@ -32,15 +33,7 @@ const CLASS_NAMES = [
   'nv',    // 4
   'vasc'   // 5
 ];
-const CLASS_NAMES_DESCRIPTION = {
-  'akiec':'Queratosis actínica e intraepitelial carcinoma', // akiec
-  'bcc':'Carcinoma basocelular',                          // bcc
-  'bkl':'benign keratosis-like lesions',                 // bkl
-  'df': 'Dermatofibroma',                                // df
-  'mel': 'Melanoma',                                      // mel
-  'nv': 'Nevus melanocítico',                            // nv
-  'vasc': 'Lesiones vasculares'                            // vasc
-}
+
 
 // --- Fin del Ajuste Crítico ---
 
@@ -117,6 +110,7 @@ function nonMaximumSuppression(
 
 // --- Componente React ---
 export const ModelSkin: React.FC = () => {
+  const { t } = UseContextMainPage();
   // --- Estados ---
   const [session, setSession] = useState<Awaited<ReturnType<typeof ort.InferenceSession.create>> | null>(null);
   const [, setOutput] = useState<Float32Array | null>(null); // Salida cruda (opcional)
@@ -186,7 +180,7 @@ export const ModelSkin: React.FC = () => {
       } catch (err: unknown) {
          if (isMounted) {
              console.error('Error cargando recursos:', err);
-             setError(`Error cargando: ${err instanceof Error ? err.message : String(err)}`);
+             setError(`${t('Error cargando', 'Loading failed')}: ${err instanceof Error ? err.message : String(err)}`);
          }
       } finally {
          if (isMounted) {
@@ -202,7 +196,7 @@ export const ModelSkin: React.FC = () => {
       isMounted = false;
       stopCameraStream();
     }
-  }, [stopCameraStream, selectedDeviceId]); // selectedDeviceId no es estrictamente necesario aquí, pero no hace daño
+  }, [stopCameraStream, selectedDeviceId, t]); // selectedDeviceId no es estrictamente necesario aquí, pero no hace daño
 
 
   // Función para Abrir Cámara
@@ -213,10 +207,10 @@ export const ModelSkin: React.FC = () => {
     stopCameraStream();
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      setError('getUserMedia no es soportado.'); return;
+      setError(t('getUserMedia no es soportado.', 'Camera access is not supported.')); return;
     }
     if (availableCameras.length === 0) {
-        setError('No se encontraron cámaras.'); return;
+        setError(t('No se encontraron cámaras.', 'No cameras found.')); return;
     }
     let deviceIdToUse = selectedDeviceId;
     if (!deviceIdToUse && availableCameras.length > 0) {
@@ -246,7 +240,7 @@ export const ModelSkin: React.FC = () => {
       }
     } catch (err: unknown) {
       console.error('Error accediendo a la cámara:', err);
-      setError(`Error cámara: ${err instanceof Error ? err.message : String(err)}`);
+      setError(`${t('Error cámara', 'Camera error')}: ${err instanceof Error ? err.message : String(err)}`);
       stopCameraStream();
     }
   };
@@ -275,7 +269,7 @@ export const ModelSkin: React.FC = () => {
   // Función para Tomar Foto y Ejecutar Inferencia
   const handleTakePhotoAndInfer = async () => {
     if (!videoRef.current || !canvasRef.current || !stream || !session) {
-      setError('Cámara no iniciada o modelo no cargado.'); return;
+      setError(t('Cámara no iniciada o modelo no cargado.', 'Camera or model not ready.')); return;
     }
     setLoading(prev => ({ ...prev, inference: true }));
     setError(null);
@@ -286,7 +280,7 @@ export const ModelSkin: React.FC = () => {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) {
-      setError('No se pudo obtener contexto del canvas.');
+      setError(t('No se pudo obtener contexto del canvas.', 'Could not access the canvas.'));
       setLoading(prev => ({ ...prev, inference: false })); return;
     }
 
@@ -301,7 +295,7 @@ export const ModelSkin: React.FC = () => {
       await runInference(inputData); // runInference actualizará processedDetections
     } catch (err: unknown) {
       console.error("Error preprocesando o en inferencia:", err);
-      setError(`Error procesando: ${err instanceof Error ? err.message : String(err)}`);
+      setError(`${t('Error procesando', 'Processing failed')}: ${err instanceof Error ? err.message : String(err)}`);
     } finally {
       setLoading(prev => ({ ...prev, inference: false }));
     }
@@ -309,14 +303,14 @@ export const ModelSkin: React.FC = () => {
 
     // --- Función para Ejecutar Inferencia y Post-procesamiento (CORREGIDA) ---
   const runInference = async (inputData: Float32Array) => {
-    if (!session) { setError("Sesión ONNX no lista."); return; }
+    if (!session) { setError(t('Sesión ONNX no lista.', 'ONNX session not ready.')); return; }
     console.log("Ejecutando inferencia...");
     setProcessedDetections([]); // Limpiar
 
     try {
       const inputName = session.inputNames[0];
       const outputName = session.outputNames[0];
-      if (!inputName || !outputName) { setError("Nombres I/O no encontrados."); return; }
+      if (!inputName || !outputName) { setError(t('Nombres I/O no encontrados.', 'Input or output names not found.')); return; }
 
       const tensor = new ort.Tensor('float32', inputData, [1, MODEL_INPUT_CHANNELS, MODEL_INPUT_HEIGHT, MODEL_INPUT_WIDTH]);
       const feeds = { [inputName]: tensor };
@@ -324,7 +318,7 @@ export const ModelSkin: React.FC = () => {
       const outputTensor = results[outputName];
 
       if (!(outputTensor?.data instanceof Float32Array)) {
-        setError("Salida inesperada del modelo."); setOutput(null); setProcessedDetections([]); return;
+        setError(t('Salida inesperada del modelo.', 'Unexpected model output.')); setOutput(null); setProcessedDetections([]); return;
       }
       setOutput(outputTensor.data); // Guardar raw (opcional)
 
@@ -335,7 +329,7 @@ export const ModelSkin: React.FC = () => {
 
       if (numAttributes !== 4 + NUM_CLASSES) {
           const errorMsg = `Estructura de salida inesperada (${numAttributes} atributos). Se esperaban 5 + NUM_CLASSES (${NUM_CLASSES}) = ${5 + NUM_CLASSES}. Verifica NUM_CLASSES y CLASS_NAMES.`;
-          console.error(errorMsg); setError(errorMsg); setProcessedDetections([]); return;
+          console.error(errorMsg); setError(t(errorMsg, 'Unexpected number of model output attributes.')); setProcessedDetections([]); return;
       }
 
       const detectionsRaw: Omit<FinalDetection, 'className'>[] = [];
@@ -396,13 +390,13 @@ export const ModelSkin: React.FC = () => {
       console.log(`Detecciones NMS: ${nmsResults.length}`);
       const finalDetectionsWithNames: FinalDetection[] = nmsResults.map(det => ({
          ...det,
-         className: CLASS_NAMES[det.classId] ?? 'Desconocido'
+         className: CLASS_NAMES[det.classId] ?? t('Desconocido', 'Unknown')
       }));
       setProcessedDetections(finalDetectionsWithNames);
 
     } catch (err: unknown) {
       console.error('Error en inferencia/post-proc:', err);
-      setError(`Error inferencia: ${err instanceof Error ? err.message : String(err)}`);
+      setError(`${t('Error inferencia', 'Inference failed')}: ${err instanceof Error ? err.message : String(err)}`);
       setOutput(null);
       setProcessedDetections([]);
     }
@@ -469,11 +463,19 @@ export const ModelSkin: React.FC = () => {
   }, [drawDetections]); // drawDetections es estable por useCallback
 
 
-  // --- Renderizado JSX ---
+  const CLASS_NAMES_DESCRIPTION = {
+    'akiec':t('Queratosis actínica e intraepitelial carcinoma', 'Actinic keratosis and intraepithelial carcinoma'),
+    'bcc':t('Carcinoma basocelular', 'Basal cell carcinoma'),
+    'bkl':t('Queratosis benigna', 'Benign keratosis-like lesions'),
+    'df': 'Dermatofibroma',
+    'mel': 'Melanoma',
+    'nv': t('Nevus melanocítico', 'Melanocytic nevus'),
+    'vasc': t('Lesiones vasculares', 'Vascular lesions')
+  }
   return (
     <div>
-      <h2>ONNX Inference | SKIN CANCER</h2>
-      {loading.session && <p>Cargando modelo...</p>}
+      <h2>{t('Inferencia ONNX | Cáncer de piel', 'ONNX Inference | SKIN CANCER')}</h2>
+      {loading.session && <p>{t('Cargando modelo...', 'Loading model...')}</p>}
       {error && <p style={{ color: 'red' }}>Error: {error}</p>}
 
       {/* Controles */}
@@ -481,7 +483,7 @@ export const ModelSkin: React.FC = () => {
         <div style={{ marginBottom: '15px', display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
           {availableCameras.length > 0 && (
             <div>
-              <label htmlFor="camera-select" style={{ marginRight: '5px' }}>Cámara:</label>
+              <label htmlFor="camera-select" style={{ marginRight: '5px' }}>{t('Cámara:', 'Camera:')}</label>
               <select
                 id="camera-select"
                 value={selectedDeviceId}
@@ -490,20 +492,20 @@ export const ModelSkin: React.FC = () => {
               >
                 {availableCameras.map(device => (
                   <option key={device.deviceId} value={device.deviceId}>
-                    {device.label || `Cámara ${device.deviceId.substring(0, 6)}`}
+                    {device.label || `${t('Cámara', 'Camera')} ${device.deviceId.substring(0, 6)}`}
                   </option>
                 ))}
               </select>
             </div>
           )}
           <Button size='small' onClick={handleOpenCamera} disabled={loading.inference || availableCameras.length === 0 || !!stream}>
-            {stream ? 'Cámara Abierta' : 'Abrir Cámara'}
+            {stream ? t('Cámara Abierta', 'Camera on') : t('Abrir Cámara', 'Open camera')}
           </Button>
           <Button size='small' onClick={handleTakePhotoAndInfer} disabled={!stream || loading.inference}>
-            {loading.inference ? 'Procesando...' : 'Analizar Foto'}
+            {loading.inference ? t('Procesando...', 'Processing...') : t('Analizar Foto', 'Analyze photo')}
           </Button>
           {stream && (
-             <button onClick={stopCameraStream} disabled={loading.inference}>Cerrar Cámara</button>
+             <button onClick={stopCameraStream} disabled={loading.inference}>{t('Cerrar Cámara', 'Close camera')}</button>
           )}
         </div>
       )}
@@ -512,16 +514,16 @@ export const ModelSkin: React.FC = () => {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', marginTop: '10px' }}>
         {/* Cámara en Vivo */}
         <div>
-          <h3>Cámara</h3>
+          <h3>{t('Cámara', 'Camera')}</h3>
           <video ref={videoRef} width={320} height={240} autoPlay playsInline muted style={{ border: '1px solid black', backgroundColor: '#eee' }}></video>
           <canvas ref={canvasRef} style={{ display: 'none' }}></canvas> {/* Oculto */}
         </div>
         {/* Resultados */}
         {capturedImage && (
              <div>
-                <h3>Detecciones</h3>
+                <h3>{t('Detecciones', 'Detections')}</h3>
                 <canvas ref={displayCanvasRef} width={480} height={360} style={{ border: '1px solid blue' }}></canvas>
-                <p style={{marginTop: '5px'}}>{processedDetections.length} detección(es).</p>
+                <p style={{marginTop: '5px'}}>{processedDetections.length} {t("detección(es).", "detection(s).")}</p>
             </div>
         )}
       </div>
@@ -529,7 +531,7 @@ export const ModelSkin: React.FC = () => {
        {/* Info de Depuración (Opcional) */}
        {!loading.inference && processedDetections.length > 0 && (
            <details style={{marginTop: '20px'}}>
-               <summary>Ver Detecciones Procesadas (Texto)</summary>
+               <summary>{t('Ver Detecciones Procesadas (Texto)', 'View processed detections as text')}</summary>
                <pre style={{maxHeight: '150px', overflowY: 'auto', fontSize: '12px', backgroundColor: '#f0f0f0', padding: '5px', color: 'black'}}>
                    {processedDetections.map((d, i) =>
                        `[${i}] ${CLASS_NAMES_DESCRIPTION[d.className as keyof typeof CLASS_NAMES_DESCRIPTION] ?? 'Unknown'} (${(d.score * 100).toFixed(1)}%) @ [${d.box.map(b => b.toFixed(0)).join(', ')}]`
@@ -537,8 +539,8 @@ export const ModelSkin: React.FC = () => {
                </pre>
            </details>
        )}
-        <Typography.Title>Resultados Modelo | Dataset HAM10000 </Typography.Title>
-        <Typography.Text>El modelo fue entrenado con Modelo Yolo12n con oversampling para la clase de df (dermatofibroma), con un total de 50 epocas, batch size 16.</Typography.Text>
+        <Typography.Title>{t('Resultados Modelo | Dataset HAM10000 ', 'Model results | HAM10000 dataset')}</Typography.Title>
+        <Typography.Text>{t('El modelo fue entrenado con Modelo Yolo12n con oversampling para la clase de df (dermatofibroma), con un total de 50 epocas, batch size 16.', 'YOLO12n was trained for 50 epochs with a batch size of 16 and oversampling of the dermatofibroma class.')}</Typography.Text>
 
        <div style={{padding: 5}}>
        <img src='/models/PR_curve.png' alt='Precision Recall' width="100%"/>

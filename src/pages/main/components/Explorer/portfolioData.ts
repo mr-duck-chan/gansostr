@@ -1,19 +1,20 @@
+import english from '../../../../infoToShow/english.json';
 import source from '../../../../infoToShow/Nodes.json';
 import descriptions from '../../../../infoToShow/AllTreev2.json';
 
 // Kanagawa Wave syntax roles, matched to the owner's Neovim palette.
 export const categories = [
-  { id: 'exp', label: 'Experiencia', color: '#957FB8' },
-  { id: 'proy', label: 'Proyectos', color: '#E6C384' },
-  { id: 'tech', label: 'Tecnologías', color: '#98BB6C' },
-  { id: 'skill', label: 'Habilidades', color: '#7FB4CA' },
-  { id: 'model', label: 'Inteligencia artificial', color: '#D27E99' },
+  { id: 'exp', label: 'Experiencia', en: 'Experience', color: '#957FB8' },
+  { id: 'proy', label: 'Proyectos', en: 'Projects', color: '#E6C384' },
+  { id: 'tech', label: 'Tecnologías', en: 'Technologies', color: '#98BB6C' },
+  { id: 'skill', label: 'Habilidades', en: 'Skills', color: '#7FB4CA' },
+  { id: 'model', label: 'Inteligencia artificial', en: 'Artificial Intelligence', color: '#D27E99' },
 ] as const;
 
 export type Category = typeof categories[number]['id'] | 'me';
 export type PortfolioNode = {
   id: string; name: string; category: Category; description: string;
-  moreInfo: boolean; period?: string;
+  moreInfo: boolean; period?: string; org?: string; summary?: string;
 };
 type Description = { summary: string; all_info: string; more_info?: boolean; period?: string };
 const info: Record<string, Description> = descriptions.NodesDescription;
@@ -29,7 +30,12 @@ export const nodes: PortfolioNode[] = source.DataScience.nodes.map(node => {
     period: info[node.id]?.period,
   };
 });
-export const nodeById = new Map(nodes.map(node => [node.id, node]));
+type Translation = { name?: string; description: string; period?: string; org?: string; summary?: string };
+const translations: Record<string, Translation> = english;
+export const localizedNodes = {
+  es: new Map(nodes.map(node => [node.id, node])),
+  en: new Map(nodes.map(node => [node.id, { ...node, ...translations[node.id] }])),
+};
 
 const edges = source.DataScience.connections.map(edge => ({ from: edge.from, to: edge.to }));
 const edgeKeys = new Set(edges.map(edge => [edge.from, edge.to].sort().join(':')));
@@ -105,11 +111,11 @@ export const projectMeta: Record<string, { summary: string; stack: string[] }> =
 };
 
 export const stackGroups = [
-  { label: 'lenguajes', ids: ['tech13', 'tech8', 'tech1', 'tech9'] },
-  { label: 'web', ids: ['tech14', 'tech5', 'tech15', 'tech21'] },
-  { label: 'datos', ids: ['tech16', 'tech17'] },
-  { label: 'visión', ids: ['tech4', 'tech18', 'tech22', 'model1'] },
-  { label: 'infraestructura', ids: ['tech20', 'tech19', 'skill1'] },
+  { label: 'lenguajes', en: 'languages', ids: ['tech13', 'tech8', 'tech1', 'tech9'] },
+  { label: 'web', en: 'web', ids: ['tech14', 'tech5', 'tech15', 'tech21'] },
+  { label: 'datos', en: 'data', ids: ['tech16', 'tech17'] },
+  { label: 'visión', en: 'vision', ids: ['tech4', 'tech18', 'tech22', 'model1'] },
+  { label: 'infraestructura', en: 'infrastructure', ids: ['tech20', 'tech19', 'skill1'] },
 ];
 
 export const areaIds = ['d1a', 'd1d', 'd2b', 's3', 'd3', 's4'];

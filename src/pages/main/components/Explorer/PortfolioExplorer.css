@@ -67,6 +67,10 @@
 .tmux-windows a:hover { background: var(--nord-2); color: #CDD9E5; }
 .window-index { font-weight: 400; }
 .tmux-right { display: flex; align-items: center; gap: 2px; margin-left: auto; padding: 0 8px; }
+.language-switch { display: flex; margin-right: 4px; }
+.language-switch button { font: 12px var(--mono); color: var(--nord-4); background: transparent; border: 0; min-width: 31px; min-height: 28px; }
+.language-switch button:hover { background: var(--nord-2); }
+.language-switch button[aria-pressed="true"] { background: var(--focus); color: var(--sumi-1); font-weight: 700; }
 .top-link { display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 28px; height: 26px; padding: 0 8px; border: 1px solid transparent; border-radius: 2px; color: var(--nord-4); font-family: var(--mono); font-size: 13px; white-space: nowrap; transition: background .15s ease, color .15s ease, border-color .15s ease; }
 .top-link:hover { background: var(--nord-2); color: #CDD9E5; }
 .top-link .anticon { display: inline-flex; font-size: 16px; }
