@@ -4,17 +4,17 @@
   --sumi-2: #2A2A37;
   --sumi-3: #363646;
   --sumi-4: #54546D;
-  --fuji: #DCD7BA;
-  --old-white: #C8C093;
-  --muted: #A8A28C;
-  --blue: #7E9CD8;
-  --focus: #88C0D0;
+  --fuji: #CDD9E5;
+  --old-white: #ADBAC7;
+  --muted: #909DAB;
+  --blue: #6CB6FF;
+  --focus: #56D4DD;
   --nord-0: #2E3440;
   --nord-1: #3B4252;
   --nord-2: #434C5E;
   --nord-3: #4C566A;
-  --nord-4: #D8DEE9;
-  --nord-8: #88C0D0;
+  --nord-4: #ADBAC7;
+  --nord-8: #6CB6FF;
   --mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
   --sans: 'Public Sans Variable', system-ui, sans-serif;
   --topbar: 36px;
@@ -57,20 +57,20 @@
 .tmux-session { display: flex; align-items: center; min-width: 0; padding: 0 12px; border-right: 1px solid var(--nord-3); }
 .wordmark { display: flex; align-items: center; align-self: stretch; gap: 5px; padding: 0 2px; border-radius: 2px; white-space: nowrap; color: var(--nord-4); }
 .wordmark svg { color: var(--nord-8); flex-shrink: 0; }
-.wordmark-name { color: #ECEFF4; font-weight: 700; }
+.wordmark-name { color: #CDD9E5; font-weight: 700; }
 .wordmark-host { font-weight: 500; color: var(--nord-4); }
 .wordmark-sep { color: var(--nord-8); }
 .wordmark-path { color: var(--nord-4); opacity: .78; font-weight: 400; }
 .wordmark:hover .wordmark-path { opacity: 1; }
 .tmux-windows { display: flex; align-items: center; gap: 3px; min-width: 0; padding: 0 8px; }
 .tmux-windows a { display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border: 1px solid transparent; border-radius: 2px; background: var(--nord-1); color: var(--nord-4); font-family: var(--mono); font-size: 13px; transition: background .15s ease, color .15s ease, border-color .15s ease; }
-.tmux-windows a:hover { background: var(--nord-2); color: #ECEFF4; }
+.tmux-windows a:hover { background: var(--nord-2); color: #CDD9E5; }
 .window-index { font-weight: 400; }
 .tmux-right { display: flex; align-items: center; gap: 2px; margin-left: auto; padding: 0 8px; }
 .top-link { display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 28px; height: 26px; padding: 0 8px; border: 1px solid transparent; border-radius: 2px; color: var(--nord-4); font-family: var(--mono); font-size: 13px; white-space: nowrap; transition: background .15s ease, color .15s ease, border-color .15s ease; }
-.top-link:hover { background: var(--nord-2); color: #ECEFF4; }
+.top-link:hover { background: var(--nord-2); color: #CDD9E5; }
 .top-link .anticon { display: inline-flex; font-size: 16px; }
-.top-link-cv { background: var(--nord-1); border-color: var(--nord-3); color: #ECEFF4; }
+.top-link-cv { background: var(--nord-1); border-color: var(--nord-3); color: #CDD9E5; }
 .top-link-cv:hover { background: var(--nord-2); border-color: var(--nord-3); }
 
 /* Main: tiled console panes, all information visible in one viewport on desktop. */
