@@ -1,12 +1,13 @@
 import source from '../../../../infoToShow/Nodes.json';
 import descriptions from '../../../../infoToShow/AllTreev2.json';
 
+// Kanagawa Wave syntax roles, matched to the owner's Neovim palette.
 export const categories = [
-  { id: 'exp', label: 'Experiencia', color: '#b5a0ff', caption: 'El camino recorrido' },
-  { id: 'proy', label: 'Proyectos', color: '#f0bc78', caption: 'Ideas que se hicieron realidad' },
-  { id: 'tech', label: 'Tecnologías', color: '#79ccb5', caption: 'Herramientas para construir' },
-  { id: 'skill', label: 'Habilidades', color: '#8dbbea', caption: 'Mi forma de resolver problemas' },
-  { id: 'model', label: 'Inteligencia artificial', color: '#e6a5cc', caption: 'Aprender de los datos' },
+  { id: 'exp', label: 'Experiencia', color: '#957FB8', caption: 'El camino recorrido' },
+  { id: 'proy', label: 'Proyectos', color: '#E6C384', caption: 'Ideas que se hicieron realidad' },
+  { id: 'tech', label: 'Tecnologías', color: '#98BB6C', caption: 'Herramientas para construir' },
+  { id: 'skill', label: 'Habilidades', color: '#7FB4CA', caption: 'Mi forma de resolver problemas' },
+  { id: 'model', label: 'Inteligencia artificial', color: '#D27E99', caption: 'Aprender de los datos' },
 ] as const;
 
 export type Category = typeof categories[number]['id'] | 'me';
@@ -68,7 +69,7 @@ export function neighbors(id: string) {
   return new Set(edges.flatMap(edge => edge.from === id ? [edge.to] : edge.to === id ? [edge.from] : []));
 }
 export function nodeColor(category: Category) {
-  return categories.find(item => item.id === category)?.color ?? '#ded4ff';
+  return categories.find(item => item.id === category)?.color ?? '#DCD7BA';
 }
 export function graphPosition(node: PortfolioNode, overview: boolean): [number, number] {
   return overview ? overviewPositions[node.id] ?? [node.x, node.y] : [node.x, node.y];

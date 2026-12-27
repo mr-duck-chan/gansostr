@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T00:00:00Z",
+  "title": "Design System: Carlos Huanca Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "sumi-ink-deep": {
+        "role": "neutral",
+        "displayName": "Deep sumi ink",
+        "canonical": "#16161D",
+        "tonalRamp": [
+          "#232329",
+          "#3B3B45",
+          "#4F4F64",
+          "#656580",
+          "#7F7F9A",
+          "#A1A1B5",
+          "#C6C6D2",
+          "#ECECEE"
+        ]
+      },
+      "sumi-ink": {
+        "role": "neutral",
+        "displayName": "Sumi ink",
+        "canonical": "#1F1F28",
+        "tonalRamp": [
+          "#242429",
+          "#3B3B44",
+          "#505063",
+          "#66667F",
+          "#808099",
+          "#A2A2B4",
+          "#C7C7D1",
+          "#ECECEE"
+        ]
+      },
+      "sumi-surface": {
+        "role": "neutral",
+        "displayName": "Raised sumi surface",
+        "canonical": "#2A2A37",
+        "tonalRamp": [
+          "#232329",
+          "#3B3B44",
+          "#4F4F63",
+          "#666680",
+          "#7F7F99",
+          "#A1A1B4",
+          "#C6C6D2",
+          "#ECECEE"
+        ]
+      },
+      "sumi-border": {
+        "role": "neutral",
+        "displayName": "Sumi hairline",
+        "canonical": "#363646",
+        "tonalRamp": [
+          "#242429",
+          "#3B3B44",
+          "#4F4F63",
+          "#66667F",
+          "#808099",
+          "#A2A2B4",
+          "#C6C6D2",
+          "#ECECEE"
+        ]
+      },
+      "sumi-border-strong": {
+        "role": "neutral",
+        "displayName": "Warm violet-gray border",
+        "canonical": "#54546D",
+        "tonalRamp": [
+          "#242429",
+          "#3B3B44",
+          "#4F4F63",
+          "#66667F",
+          "#808099",
+          "#A2A2B4",
+          "#C6C6D2",
+          "#ECECEE"
+        ]
+      },
+      "fuji-paper": {
+        "role": "neutral",
+        "displayName": "Fuji paper",
+        "canonical": "#DCD7BA",
+        "tonalRamp": [
+          "#2D2B1F",
+          "#4B4834",
+          "#726B40",
+          "#938953",
+          "#ACA36C",
+          "#C2BB93",
+          "#DAD6BE",
+          "#F0EFEA"
+        ]
+      },
+      "old-paper": {
+        "role": "neutral",
+        "displayName": "Old paper",
+        "canonical": "#C8C093",
+        "tonalRamp": [
+          "#2D2B1F",
+          "#4B4834",
+          "#726A41",
+          "#928953",
+          "#ACA26D",
+          "#C2BB94",
+          "#DAD6BE",
+          "#F0EFEA"
+        ]
+      },
+      "muted-paper": {
+        "role": "neutral",
+        "displayName": "Muted paper",
+        "canonical": "#A8A28C",
+        "tonalRamp": [
+          "#292823",
+          "#45433B",
+          "#645F4F",
+          "#807A65",
+          "#9A947F",
+          "#B5B1A1",
+          "#D2CFC6",
+          "#EFEEEC"
+        ]
+      },
+      "crystal-blue": {
+        "role": "primary",
+        "displayName": "Crystal blue",
+        "canonical": "#7E9CD8",
+        "tonalRamp": [
+          "#1B2232",
+          "#2D3953",
+          "#314C82",
+          "#3E61A7",
+          "#587BC1",
+          "#859ED1",
+          "#B5C4E3",
+          "#E8EBF2"
+        ]
+      },
+      "spring-blue": {
+        "role": "secondary",
+        "displayName": "Spring blue",
+        "canonical": "#7FB4CA",
+        "tonalRamp": [
+          "#1E2A2F",
+          "#31464E",
+          "#3A6679",
+          "#4A839B",
+          "#649DB5",
+          "#8DB7C8",
+          "#BAD3DE",
+          "#E9EFF1"
+        ]
+      },
+      "spring-green": {
+        "role": "secondary",
+        "displayName": "Spring green",
+        "canonical": "#98BB6C",
+        "tonalRamp": [
+          "#272E1F",
+          "#414D33",
+          "#5C753D",
+          "#77974F",
+          "#90B068",
+          "#AEC591",
+          "#CEDCBC",
+          "#EEF1EA"
+        ]
+      },
+      "carp-yellow": {
+        "role": "secondary",
+        "displayName": "Carp yellow",
+        "canonical": "#E6C384",
+        "tonalRamp": [
+          "#342A18",
+          "#574629",
+          "#8B6827",
+          "#B38532",
+          "#CD9F4C",
+          "#DAB87B",
+          "#E9D4AF",
+          "#F4EFE7"
+        ]
+      },
+      "oni-violet": {
+        "role": "secondary",
+        "displayName": "Oni violet",
+        "canonical": "#957FB8",
+        "tonalRamp": [
+          "#25202C",
+          "#3D364A",
+          "#54446F",
+          "#6C578F",
+          "#8670A8",
+          "#A696BF",
+          "#C9C0D8",
+          "#EDEAF0"
+        ]
+      },
+      "sakura-pink": {
+        "role": "secondary",
+        "displayName": "Sakura pink",
+        "canonical": "#D27E99",
+        "tonalRamp": [
+          "#301C23",
+          "#512F3A",
+          "#7E354C",
+          "#A24462",
+          "#BB5D7B",
+          "#CD889F",
+          "#E1B7C5",
+          "#F2E8EB"
+        ]
+      },
+      "tmux-nord-ground": {
+        "role": "secondary",
+        "displayName": "Polar night ground",
+        "canonical": "#2E3440",
+        "tonalRamp": [
+          "#23252A",
+          "#3A3E45",
+          "#4D5566",
+          "#636D83",
+          "#7C879C",
+          "#9FA7B7",
+          "#C5CAD3",
+          "#ECEDEF"
+        ]
+      },
+      "tmux-nord-window": {
+        "role": "secondary",
+        "displayName": "Polar night window",
+        "canonical": "#3B4252",
+        "tonalRamp": [
+          "#23252A",
+          "#3A3E45",
+          "#4D5466",
+          "#636D83",
+          "#7C869C",
+          "#9FA6B7",
+          "#C5C9D3",
+          "#ECEDEF"
+        ]
+      },
+      "tmux-nord-active": {
+        "role": "secondary",
+        "displayName": "Frost cyan",
+        "canonical": "#88C0D0",
+        "tonalRamp": [
+          "#1D2B2F",
+          "#31484F",
+          "#386C7A",
+          "#488A9D",
+          "#62A4B7",
+          "#8CBCCA",
+          "#B9D6DF",
+          "#E9F0F1"
+        ]
+      },
+      "tmux-nord-text": {
+        "role": "secondary",
+        "displayName": "Snow text",
+        "canonical": "#D8DEE9",
+        "tonalRamp": [
+          "#20252C",
+          "#363D4A",
+          "#44536E",
+          "#586B8E",
+          "#7184A7",
+          "#97A5BF",
+          "#C0C8D8",
+          "#EAECF0"
+        ]
+      },
+      "tmux-nord-bright": {
+        "role": "secondary",
+        "displayName": "Bright snow",
+        "canonical": "#ECEFF4",
+        "tonalRamp": [
+          "#21252C",
+          "#363D49",
+          "#45546D",
+          "#596C8D",
+          "#7286A6",
+          "#98A6BE",
+          "#C0C9D8",
+          "#EBECF0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Detail window node titles at 20px Public Sans.",
+        "note": "600 weight, -0.025em tracking, balanced wrapping."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Profile node name at 15px Public Sans.",
+        "note": "600 weight, -0.02em tracking."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Detail descriptions and empty states at 13px/1.65.",
+        "note": "Up to 70ch measure."
+      },
+      "list-copy": {
+        "displayName": "List Copy",
+        "purpose": "Single-line descriptions in the list picker.",
+        "note": "13px/1.5, truncated with ellipsis."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Node labels, related rows, buttons and metadata at 11px.",
+        "note": "JetBrains Mono, -0.01em tracking."
+      },
+      "mono-label": {
+        "displayName": "Mono Label",
+        "purpose": "Top bar, statusline and filter labels at 11.5px.",
+        "note": "Single-line console chrome."
+      }
+    },
+    "shadows": [
+      {
+        "name": "detail-list-float",
+        "value": "0 18px 36px -22px rgba(0, 0, 0, .85)",
+        "purpose": "Solid detail window and list picker floating above the map."
+      },
+      {
+        "name": "modal-frame",
+        "value": "0 24px 48px -20px rgba(0, 0, 0, .7)",
+        "purpose": "Expanded Ant Design modal frame."
+      }
+    ],
+    "motion": [
+      {
+        "name": "fast-ease",
+        "value": "140ms ease",
+        "purpose": "List rows, related rows, filter tabs, zoom buttons."
+      },
+      {
+        "name": "standard-ease",
+        "value": "150ms ease",
+        "purpose": "Tmux windows and top links."
+      },
+      {
+        "name": "panel-ease",
+        "value": "160ms ease",
+        "purpose": "Node hover/selected states, detail action, edges."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: reduce)",
+        "purpose": "Removes all transitions and animations inside .portfolio."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "mobile",
+        "value": "720px"
+      },
+      {
+        "name": "small",
+        "value": "360px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Tmux Window Button",
+      "kind": "button",
+      "refersTo": "tmux-window",
+      "description": "Inactive tmux window tab in the Nord top rail.",
+      "html": "<button class=\"ds-tmux-window\" type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg><span class=\"ds-window-index\">1:</span><span>mapa</span></button>",
+      "css": ".ds-tmux-window{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border:1px solid transparent;border-radius:2px;background:#3B4252;color:#D8DEE9;font-family:\"JetBrains Mono Variable\",ui-monospace,monospace;font-size:11px;line-height:1;cursor:pointer;transition:background 150ms ease,color 150ms ease,border-color 150ms ease}.ds-tmux-window svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ds-window-index{font-weight:400}.ds-tmux-window:hover{background:#434C5E;color:#ECEFF4}.ds-tmux-window:focus-visible{outline:2px solid #88C0D0;outline-offset:-2px}.ds-tmux-window:active{background:#4C566A;color:#ECEFF4}"
+    },
+    {
+      "name": "Tmux Active Window",
+      "kind": "button",
+      "refersTo": "tmux-window-active",
+      "description": "Selected tmux window tab in the Nord top rail.",
+      "html": "<button class=\"ds-tmux-window-active\" type=\"button\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg><span class=\"ds-window-index\">1:</span><span>mapa</span></button>",
+      "css": ".ds-tmux-window-active{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border:1px solid #88C0D0;border-radius:2px;background:#88C0D0;color:#2E3440;font-family:\"JetBrains Mono Variable\",ui-monospace,monospace;font-size:11px;font-weight:700;line-height:1;cursor:pointer;transition:background 150ms ease,color 150ms ease}.ds-tmux-window-active svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ds-window-index{font-weight:400}.ds-tmux-window-active:hover{background:#88C0D0;color:#2E3440}.ds-tmux-window-active:focus-visible{outline:2px solid #88C0D0;outline-offset:-2px}.ds-tmux-window-active:active{background:#9CCDDD;color:#2E3440}"
+    },
+    {
+      "name": "Top Bar CV Link",
+      "kind": "button",
+      "refersTo": "top-link-cv",
+      "description": "Primary CV download link in the Nord top rail.",
+      "html": "<a class=\"ds-top-link-cv\" href=\"/CV_DEV_A.pdf\" target=\"_blank\" rel=\"noreferrer\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v12\"/><path d=\"m7 10 5 5 5-5\"/><path d=\"M5 21h14\"/></svg><span>CV</span></a>",
+      "css": ".ds-top-link-cv{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:26px;padding:0 8px;border:1px solid #4C566A;border-radius:2px;background:#3B4252;color:#ECEFF4;font-family:\"JetBrains Mono Variable\",ui-monospace,monospace;font-size:11px;line-height:1;text-decoration:none;transition:background 150ms ease,border-color 150ms ease}.ds-top-link-cv svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ds-top-link-cv:hover{background:#434C5E;border-color:#4C566A}.ds-top-link-cv:focus-visible{outline:2px solid #88C0D0;outline-offset:-2px}.ds-top-link-cv:active{background:#4C566A}"
+    },
+    {
+      "name": "Graph Node Tile",
+      "kind": "custom",
+      "refersTo": "node-tile",
+      "description": "Square syntax-colored icon tile and mono label for a map node; category color is set through --node-color.",
+      "html": "<button class=\"ds-node\" type=\"button\" style=\"--node-color:#7E9CD8\" aria-pressed=\"false\"><span class=\"ds-node-icon\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/></svg></span><span class=\"ds-node-label\">Python</span></button>",
+      "css": ".ds-node{display:inline-flex;flex-direction:column;align-items:center;gap:6px;width:132px;padding:5px 4px 4px;border:1px solid transparent;border-radius:3px;background:transparent;color:var(--node-color,#7E9CD8);font-family:\"JetBrains Mono Variable\",ui-monospace,monospace;cursor:pointer;transition:background 160ms ease,border-color 160ms ease,opacity 160ms ease}.ds-node-icon{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid color-mix(in srgb,var(--node-color) 52%,#54546D);border-radius:2px;background:color-mix(in srgb,var(--node-color) 11%,#1F1F28);color:var(--node-color);transition:background 160ms ease,border-color 160ms ease}.ds-node-icon svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ds-node-label{max-width:132px;font-size:11px;line-height:1.35;letter-spacing:-.01em;text-align:center;color:#C8C093}.ds-node:hover{background:color-mix(in srgb,#2A2A37 92%,var(--node-color) 8%);border-color:color-mix(in srgb,var(--node-color) 35%,#363646)}.ds-node:hover .ds-node-icon,.ds-node[aria-pressed=\"true\"] .ds-node-icon{border-color:var(--node-color);background:color-mix(in srgb,var(--node-color) 20%,#2A2A37)}.ds-node:hover .ds-node-label,.ds-node[aria-pressed=\"true\"] .ds-node-label{color:#DCD7BA}.ds-node[aria-pressed=\"true\"]{background:color-mix(in srgb,#2A2A37 86%,var(--node-color) 14%);border-color:color-mix(in srgb,var(--node-color) 60%,#54546D)}.ds-node:focus-visible{outline:2px solid #88C0D0;outline-offset:2px}.ds-node:active{background:color-mix(in srgb,#2A2A37 80%,var(--node-color) 20%)}.ds-node[disabled]{opacity:.35;cursor:default}"
+    },
+    {
+      "name": "Profile Node",
+      "kind": "card",
+      "refersTo": "detail-window",
+      "description": "Selected center profile card with square photo frame, name and mono subtitle.",
+      "html": "<button class=\"ds-profile-node\" type=\"button\" aria-pressed=\"true\"><span class=\"ds-profile-frame\" aria-hidden=\"true\"></span><span class=\"ds-profile-name\">Carlos Huanca</span><span class=\"ds-profile-subtitle\">full-stack · machine learning</span></button>",
+      "css": ".ds-profile-node{display:inline-flex;flex-direction:column;align-items:center;gap:7px;width:190px;min-height:138px;padding:10px 10px 8px;border:1px solid color-mix(in srgb,#7E9CD8 62%,#54546D);border-radius:3px;background:#2A2A37;font-family:\"Public Sans Variable\",system-ui,sans-serif;cursor:pointer;transition:background 160ms ease,border-color 160ms ease}.ds-profile-frame{width:64px;height:64px;border:1px solid color-mix(in srgb,#7E9CD8 55%,#54546D);border-radius:2px;background:#16161D}.ds-profile-name{font-size:15px;font-weight:600;line-height:1.2;letter-spacing:-.02em;color:#DCD7BA}.ds-profile-subtitle{font-family:\"JetBrains Mono Variable\",ui-monospace,monospace;font-size:9px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:#A8A28C}.ds-profile-node:hover{border-color:color-mix(in srgb,#7E9CD8 40%,#54546D);background:#2A2A37}.ds-profile-node:focus-visible{outline:2px solid #88C0D0;outline-offset:2px}.ds-profile-node:active{border-color:#7E9CD8;background:#363646}"
+    },
+    {
+      "name": "Status Filter Tab",
+      "kind": "button",
+      "refersTo": "status-filter",
+      "description": "Bottom statusline filter tab, with active state using the category color.",
+      "html": "<button class=\"ds-status-filter\" type=\"button\" aria-pressed=\"false\">Experiencia</button><button class=\"ds-status-filter ds-status-filter-active\" type=\"button\" aria-pressed=\"true\" style=\"--node-color:#957FB8\">Experiencia</button>",
+      "css": ".ds-status-filter{display:inline-flex;align-items:center;height:38px;padding:0 12px;border:0;border-right:1px solid #363646;border-radius:0;background:#16161D;color:#C8C093;font-family:\"JetBrains Mono Variable\",ui-monospace,monospace;font-size:11px;line-height:1;cursor:pointer;transition:background 140ms ease,color 140ms ease}.ds-status-filter:hover{background:#2A2A37;color:#DCD7BA}.ds-status-filter-active{background:#2A2A37;color:var(--node-color,#DCD7BA);font-weight:600}.ds-status-filter:focus-visible{outline:2px solid #88C0D0;outline-offset:-2px}.ds-status-filter:active{background:#363646}"
+    },
+    {
+      "name": "Detail Action Button",
+      "kind": "button",
+      "refersTo": "detail-action",
+      "description": "Primary action inside the detail window, styled as a Neovim-style command bar.",
+      "html": "<button class=\"ds-detail-action\" type=\"button\"><span>Ver detalles</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M7 7h10v10\"/></svg></button>",
+      "css": ".ds-detail-action{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:9px 11px;border:1px solid #6B7CA8;border-radius:2px;background:#2A2E3D;color:#DCD7BA;font-family:\"JetBrains Mono Variable\",ui-monospace,monospace;font-size:11px;line-height:1.2;cursor:pointer;transition:background 160ms ease,border-color 160ms ease}.ds-detail-action svg{width:15px;height:15px;flex-shrink:0;fill:none;stroke:#7E9CD8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ds-detail-action:hover{border-color:#7E9CD8;background:color-mix(in srgb,#7E9CD8 20%,#2A2A37)}.ds-detail-action:focus-visible{outline:2px solid #88C0D0;outline-offset:2px}.ds-detail-action:active{background:color-mix(in srgb,#7E9CD8 28%,#2A2A37)}"
+    },
+    {
+      "name": "List Row",
+      "kind": "custom",
+      "refersTo": "list-row",
+      "description": "Picker row with square category tile, mono name and one-line prose description.",
+      "html": "<button class=\"ds-list-row\" type=\"button\" style=\"--node-color:#957FB8\"><span class=\"ds-list-icon\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/></svg></span><span class=\"ds-list-copy\"><strong>Practicante en OTI</strong><small>Mantenimiento de aplicaciones web y detección facial en tiempo real con PyTorch.</small></span><svg class=\"ds-list-chevron\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></button>",
+      "css": ".ds-list-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:1px solid transparent;border-radius:2px;background:#1F1F28;color:var(--node-color,#957FB8);font-family:\"Public Sans Variable\",system-ui,sans-serif;text-align:left;cursor:pointer;transition:background 140ms ease,border-color 140ms ease}.ds-list-row:hover{background:#2A2A37}.ds-list-row[aria-pressed=\"true\"]{border-color:color-mix(in srgb,var(--node-color) 45%,#54546D);background:color-mix(in srgb,#2A2A37 86%,var(--node-color) 14%)}.ds-list-icon{display:flex;flex:0 0 30px;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid color-mix(in srgb,var(--node-color) 50%,#54546D);border-radius:2px;background:color-mix(in srgb,var(--node-color) 10%,#1F1F28);color:var(--node-color)}.ds-list-icon svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ds-list-copy{flex:1;min-width:0}.ds-list-copy strong{display:block;margin-bottom:3px;font-family:\"JetBrains Mono Variable\",ui-monospace,monospace;font-size:12px;font-weight:600;letter-spacing:-.01em;color:#DCD7BA}.ds-list-copy small{display:block;overflow:hidden;font-size:13px;line-height:1.5;color:#A8A28C;text-overflow:ellipsis;white-space:nowrap}.ds-list-chevron{width:16px;height:16px;flex-shrink:0;fill:none;stroke:#54546D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ds-list-row:hover .ds-list-chevron,.ds-list-row[aria-pressed=\"true\"] .ds-list-chevron{stroke:#C8C093}.ds-list-row:focus-visible{outline:2px solid #88C0D0;outline-offset:2px}.ds-list-row:active{background:#363646}"
+    },
+    {
+      "name": "Detail Window Frame",
+      "kind": "card",
+      "refersTo": "detail-window",
+      "description": "Solid Neovim-style floating detail window with sticky header, visual tile, title, description and related rows.",
+      "html": "<aside class=\"ds-detail-window\" aria-label=\"Detalle\"><div class=\"ds-detail-bar\"><span>detalle://exp1</span><button type=\"button\" aria-label=\"Cerrar detalles\">×</button></div><div class=\"ds-detail-head\"><span class=\"ds-detail-visual\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/></svg></span><div><span class=\"ds-detail-category\"><i></i>Experiencia</span><h2>Practicante en OTI</h2><p class=\"ds-detail-date\">ago 2024 — dic 2024</p></div></div><p class=\"ds-detail-description\">Practicante preprofesional en la Oficina de Tecnologías de Información de la UNAP.</p></aside>",
+      "css": ".ds-detail-window{position:relative;width:322px;max-width:100%;padding:0;border:1px solid #54546D;border-radius:3px;background:#1F1F28;color:#DCD7BA;font-family:\"Public Sans Variable\",system-ui,sans-serif;box-shadow:0 18px 36px -22px rgba(0,0,0,.85)}.ds-detail-bar{display:flex;align-items:center;justify-content:space-between;height:34px;padding:0 6px 0 12px;border-bottom:1px solid #363646;background:#16161D;font-family:\"JetBrains Mono Variable\",ui-monospace,monospace;font-size:11px;color:#A8A28C}.ds-detail-bar button{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid transparent;border-radius:2px;background:transparent;color:#C8C093;font-size:16px;cursor:pointer}.ds-detail-bar button:hover{border-color:#363646;background:#2A2A37;color:#DCD7BA}.ds-detail-bar button:focus-visible{outline:2px solid #88C0D0;outline-offset:2px}.ds-detail-head{display:flex;align-items:flex-start;gap:12px;padding:16px 16px 12px}.ds-detail-visual{display:flex;flex:0 0 58px;align-items:center;justify-content:center;width:58px;height:58px;border:1px solid color-mix(in srgb,#957FB8 55%,#54546D);border-radius:2px;background:color-mix(in srgb,#957FB8 11%,#1F1F28);color:#957FB8}.ds-detail-visual svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.ds-detail-category{display:flex;align-items:center;gap:6px;font-family:\"JetBrains Mono Variable\",ui-monospace,monospace;font-size:10px;color:#957FB8}.ds-detail-category i{width:7px;height:7px;border-radius:1px;background:#957FB8}.ds-detail-window h2{margin:4px 0;font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.025em;color:#DCD7BA}.ds-detail-date{margin:0;font-family:\"JetBrains Mono Variable\",ui-monospace,monospace;font-size:10.5px;color:#A8A28C}.ds-detail-description{margin:0;padding:0 16px 16px;font-size:13px;line-height:1.65;color:#C8C093}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Live Workspace",
+    "overview": "The portfolio borrows the owner's actual working console instead of a generic terminal costume: Ghostty's pane holds a tmux status bar in the owner's Nord/Ukiyo colors, Neovim supplies the Kanagawa Wave / gentleman-kanagawa-blur palette and lualine-style bottom bar, and LazyGit's bordered, left-aligned list rows shape the detail and list panels. The graph of Carlos's trajectory stays the main artifact and the console chrome frames it without fake commands, fake git state, or invented telemetry.\n\nThe surface is flat sumi ink with warm fuji-paper text, syntax-colored square tiles, and hairline frames. Glass, blur, glow, neon, scanlines, and floating orb nodes were the previous world and are explicitly rejected. Chrome recedes: two thin bars, one centered map, and one solid detail window.",
+    "keyCharacteristics": [
+      "Full-viewport map framed by a 36px Nord tmux top bar and a 38px Kanagawa Neovim bottom statusline.",
+      "Warm paper text (#DCD7BA, #C8C093, #A8A28C) on sumi-ink grounds; category colors follow Kanagawa Wave syntax roles.",
+      "Square 30px icon tiles with 1px syntax-colored borders and 2px corners instead of circles, orbs, or glow.",
+      "Solid, flat panels with 1px #54546D borders; no backdrop-filter, gradients, or glowing halos.",
+      "Compact mono metadata and controls (JetBrains Mono Variable) balanced by readable Public Sans prose for descriptions."
+    ],
+    "rules": [
+      {
+        "name": "The Warm Paper Rule",
+        "body": "All text is tinted paper (#DCD7BA, #C8C093, or #A8A28C), never pure white or neutral gray; all three pass AA on #1F1F28, and muted paper reaches 7.04:1 on #16161D.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Node Color Rule",
+        "body": "A category's syntax color appears only on its node tile border/icon, its detail visual marker, related-row dots, and focused edges; the chrome stays Nord/sumi.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Rails Rule",
+        "body": "The top bar uses only Nord tokens and the bottom bar uses only Kanagawa/sumi tokens. Do not mix category colors into the tmux rail or Nord grays into the statusline.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep the map full-viewport under the top bar and above the statusline; use the 1050×890 centered stage scale for map layout.",
+      "Do use #1F1F28 sumi ink as the ground, #DCD7BA fuji paper for primary text, and #A8A28C muted paper for metadata, maintaining AA contrast.",
+      "Do use 1px full borders (#363646 internal, #54546D frames) and 2px/3px corners; use category color only on node tiles, markers, related dots, and focused edges.",
+      "Do keep the top rail Nord (#2E3440, #3B4252, #88C0D0, #D8DEE9) and the bottom rail Kanagawa/sumi (#16161D, #7E9CD8, #DCD7BA).",
+      "Do show real counts and real node/edge data in the statusline; keep Spanish copy and real links.",
+      "Do default to lista on ≤720px screens and keep the mapa tab available with zoom controls.",
+      "Do keep focus-visible as a 2px #88C0D0 outline and preserve semantic buttons, links, aria-pressed, and hidden detail behavior."
+    ],
+    "donts": [
+      "Don't reintroduce glassmorphism, backdrop-filter, radial glows, orbit rings, neon/cyberpunk effects, scanlines, or gradient text.",
+      "Don't use circles for node icons or avatars, rounded card grids, nested cards, or pill-shaped controls.",
+      "Don't add one-sided accent bars, inset border stripes, or hard offset shadows.",
+      "Don't use pure white/gray text on sumi grounds; use the paper tokens.",
+      "Don't invent git branch names, fake shell commands, benchmark claims, or decorative metrics.",
+      "Don't use JetBrains Mono for long prose or Public Sans for console chrome labels."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "fa06f4b0ffeea749f5eab71c005eac4fa415362fb095a5af41d7d2b6a0366ab9"
+  }
+}
