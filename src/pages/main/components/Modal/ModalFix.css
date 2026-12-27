@@ -13,11 +13,11 @@
   --modal-surface: #2A2A37;
   --modal-border: #363646;
   --modal-border-strong: #54546D;
-  --modal-fuji: #DCD7BA;
-  --modal-old: #C8C093;
-  --modal-muted: #A8A28C;
-  --modal-link: #7FB4CA;
-  --modal-focus: #88C0D0;
+  --modal-fuji: #CDD9E5;
+  --modal-old: #ADBAC7;
+  --modal-muted: #909DAB;
+  --modal-link: #6CB6FF;
+  --modal-focus: #56D4DD;
   --modal-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
   --modal-sans: 'Public Sans Variable', system-ui, sans-serif;
   max-width: calc(100vw - 32px);
@@ -158,7 +158,7 @@
 .modal-content a {
   color: var(--modal-link);
   text-decoration: underline;
-  text-decoration-color: rgba(127, 180, 202, 0.45);
+  text-decoration-color: rgba(108, 182, 255, 0.45);
   text-underline-offset: 2px;
   transition: color 0.15s ease;
 }
