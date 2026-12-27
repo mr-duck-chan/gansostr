@@ -1,57 +1,61 @@
 import React, { useState } from "react";
 import { Modal } from "antd";
+import { CloseOutlined, CompressOutlined, ExpandAltOutlined } from "@ant-design/icons";
 import { UseContextMainPage } from "../../Context/ContextMainPage";
-import "./ModalFix.css"
+import "./ModalFix.css";
 import { ListComponents } from "./components/ListComponents";
-import AllTreeV2Json from "../../../../infoToShow/AllTreev2.json"
-import { CompressOutlined, ExpandAltOutlined} from "@ant-design/icons";
-
-const HelpHeaderControls = ({expanded, handleExpand} : {expanded: boolean, handleExpand: () => void}) => {
-  const style_icon = {
-    fontSize: "15px"
-  }
-
-  return (
-    <div style={{justifyContent: "space-between", display: "flex", margin: "0"}}>
-      <div>
-      {}
-      </div>
-      <div id="div-icon-fullscreen" style={{right: "20px",top: "45px", display: "", position: "absolute"}}>
-        <span id="icon-fullscreen" style={{}} onClick={() => handleExpand()}>
-          {expanded ?<CompressOutlined  style={style_icon}/> :  <ExpandAltOutlined  style={style_icon}/> }
-           
-        </span>
-      </div>
-    </div>
-  );
-}
+import AllTreeV2Json from "../../../../infoToShow/AllTreev2.json";
 
 const ModalShow: React.FC = () => {
   const { modalOpen, setModalOpen, idComponent } = UseContextMainPage();
-  const [fullScreen ,setFullScreen] = useState(false);
-  const dict_nodes_description: {[key:string] : {summary: string, all_info: string, more_info?: boolean}} = AllTreeV2Json.NodesDescription;
-  const handleFullScreen = () => {
-    setFullScreen(!fullScreen);
+  const [fullScreen, setFullScreen] = useState(false);
+  const dict_nodes_description: { [key: string]: { summary: string } } = AllTreeV2Json.NodesDescription;
+  const title = dict_nodes_description[idComponent]?.summary ?? "Detalle";
+  const content = ListComponents[idComponent] ?? (
+    <p>No hay información disponible para este elemento.</p>
+  );
+  const handleClose = () => setModalOpen(false);
 
-  }
-  
   return (
-    <>
-      <Modal
-        title={dict_nodes_description[idComponent] ? dict_nodes_description[idComponent].summary : "Default Title"}
-        centered
-        open={modalOpen}
-        onOk={() => setModalOpen(false)}
-        onCancel={() => setModalOpen(false)}
-        footer=""
-        className={`glass-modal ${fullScreen ? "modalFullScreen" : ""}`}
-      >
-        <div className={fullScreen ? "modal-content-FullScreen" : ""} >
-          <HelpHeaderControls expanded={fullScreen} handleExpand={handleFullScreen}/>
-          {ListComponents[idComponent]}
-        </div>
-      </Modal>
-    </>
+    <Modal
+      title={title}
+      centered
+      open={modalOpen}
+      onCancel={handleClose}
+      footer={null}
+      closable={false}
+      destroyOnClose
+      width={760}
+      className={`glass-modal ${fullScreen ? "modalFullScreen" : ""}`}
+      afterClose={() => setFullScreen(false)}
+    >
+      <div className="modal-toolbar">
+        <button
+          type="button"
+          className="modal-icon-button"
+          onClick={() => setFullScreen((prev) => !prev)}
+          aria-label={fullScreen ? "Salir de pantalla completa" : "Pantalla completa"}
+          aria-pressed={fullScreen}
+          title={fullScreen ? "Salir de pantalla completa" : "Pantalla completa"}
+        >
+          {fullScreen ? (
+            <CompressOutlined aria-hidden="true" />
+          ) : (
+            <ExpandAltOutlined aria-hidden="true" />
+          )}
+        </button>
+        <button
+          type="button"
+          className="modal-icon-button"
+          onClick={handleClose}
+          aria-label="Cerrar"
+          title="Cerrar"
+        >
+          <CloseOutlined aria-hidden="true" />
+        </button>
+      </div>
+      <div className="modal-content">{content}</div>
+    </Modal>
   );
 };
 

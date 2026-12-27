@@ -1,15 +1,11 @@
+import type { ReactNode } from "react";
 
 type Props = {
-  children: string | JSX.Element | JSX.Element[] | (() => JSX.Element);
+  children: ReactNode;
 }
 
 const GenericBox = ({ children }: Props) => {
-  return (
-    <div style={{ overflow: "overlay", height: "100%" }}>
-      {/* Renderizar children correctamente */}
-      {typeof children === "function" ? children() : children}
-    </div>
-  );
-}
+  return <div>{children}</div>;
+};
 
 export default GenericBox;
